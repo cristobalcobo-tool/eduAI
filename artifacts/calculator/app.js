@@ -558,13 +558,13 @@ if (location.hash) { const h = decodeURIComponent(location.hash.slice(1)); if (/
 
 // Inicio (título), Acerca de y enlaces internos
 function irArriba() { const h = document.getElementById('encabezado'); if (h && h.scrollIntoView) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-function acerca(abierto) {
+function acerca(abierto, sinDesplazar) {
   const sec = document.getElementById('acerca'); const btn = document.getElementById('acerca-btn');
   if (!sec) return;
   sec.hidden = !abierto;
   ['acerca-vid', 'acerca-vid-en', 'acerca-vid-pt'].forEach((id) => { const vid = document.getElementById(id); if (!abierto && vid && !vid.paused) vid.pause(); });
   if (btn) btn.setAttribute('aria-expanded', String(abierto));
-  if (abierto && sec.scrollIntoView) setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 30);
+  if (abierto && !sinDesplazar && sec.scrollIntoView) setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 30);
 }
 document.querySelectorAll('a.lab-home').forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); acerca(false); abrir('decidir'); irArriba(); }));
 document.querySelectorAll('#acerca-btn').forEach((b) => b.addEventListener('click', () => acerca(document.getElementById('acerca').hidden)));
@@ -590,6 +590,15 @@ document.querySelectorAll('[data-acerca-ir]').forEach((a) => {
     irDestino(d); // si el navegador bloquea la ventana nueva, se navega aquí y Acerca de queda abierto
   });
 });
+// Primera visita: Acerca de se abre solo, para ver el video. El navegador lo recuerda y las siguientes visitas van directo al laboratorio.
+// No se abre si el enlace apunta a una sección (#...), como las ventanas que abren los propios enlaces de Acerca de.
+(function () {
+  let visto = false;
+  try { visto = localStorage.getItem('eduai-acerca-visto') === '1'; } catch (e) {}
+  if (visto || location.hash) return;
+  acerca(true, true);
+  try { localStorage.setItem('eduai-acerca-visto', '1'); } catch (e) {}
+})();
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { const sec = document.getElementById('acerca'); if (sec && !sec.hidden) acerca(false); } });
 
 function verGlosario(key) {
