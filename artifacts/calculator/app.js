@@ -566,7 +566,7 @@ function acerca(abierto, sinDesplazar) {
   if (btn) btn.setAttribute('aria-expanded', String(abierto));
   if (abierto && !sinDesplazar && sec.scrollIntoView) setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 30);
 }
-document.querySelectorAll('a.lab-home').forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); acerca(false); abrir('decidir'); irArriba(); }));
+document.querySelectorAll('a.lab-home').forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); acerca(false); abrir('lecciones'); irArriba(); }));
 document.querySelectorAll('#acerca-btn').forEach((b) => b.addEventListener('click', () => acerca(document.getElementById('acerca').hidden)));
 document.querySelectorAll('#acerca-x').forEach((b) => b.addEventListener('click', () => { acerca(false); const x = document.getElementById('acerca-btn'); if (x) x.focus(); }));
 function irDestino(d) {
