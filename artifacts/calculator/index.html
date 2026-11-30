@@ -502,6 +502,13 @@ html.tema-claro .exp-take b { color: #8A6A00; }
 html.tema-claro .lec-tile .abrir { color: var(--color-fg); }
 .lab-tema .sol { display: none; } html.tema-claro .lab-tema .sol { display: inline; } html.tema-claro .lab-tema .luna { display: none; }
 .lab-lema { margin: 4px 0 2px; font-size: 16px; line-height: 1.4; color: var(--color-fg); font-weight: 500; }
+
+/* Resumen ejecutivo en recuadro, para distinguirlo de las instrucciones */
+#lecciones .res-pdf-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 12px 0 16px; padding: 10px 14px; background: var(--color-panel); border: 1px solid var(--color-border-line); border-left: 4px solid var(--t-a); border-radius: 10px; font-size: 13.5px; color: var(--color-fg); }
+#lecciones .res-pdf-line::before { content: "📄"; font-size: 16px; line-height: 1; }
+#lecciones .res-pdf-line .res-pdf-a { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--t-a); color: var(--t-link); font-weight: 700; text-decoration: none; }
+#lecciones .res-pdf-line .res-pdf-a:hover { background: var(--t-acc); color: var(--t-on-acc); border-color: var(--t-acc); }
+@media (max-width: 600px) { #lecciones .res-pdf-line { display: block; } #lecciones .res-pdf-line::before { margin-right: 8px; } #lecciones .res-pdf-line .res-pdf-a { margin-top: 8px; } }
 </style>
 
 <div class="lab l-es" id="lab">
@@ -992,7 +999,7 @@ html.tema-claro .lec-tile .abrir { color: var(--color-fg); }
 
 </div>
 <script src="dash-static.js?v=202611210903"></script>
-<script src="app.js?v=202611301500"></script>
+<script src="app.js?v=202611301545"></script>
 <script>dash.iniciar();</script>
 </body>
 </html>
