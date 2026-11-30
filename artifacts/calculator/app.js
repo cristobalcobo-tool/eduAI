@@ -591,11 +591,11 @@ document.querySelectorAll('[data-acerca-ir]').forEach((a) => {
   });
 });
 // Primera visita: Acerca de se abre solo, para ver el video. El navegador lo recuerda y las siguientes visitas van directo al laboratorio.
-// No se abre si el enlace apunta a una sección (#...), como las ventanas que abren los propios enlaces de Acerca de.
+// También con enlaces a una sección (#...): la marca ya queda guardada en la primera ventana, así que las que abren los enlaces de Acerca de no lo vuelven a abrir.
 (function () {
   let visto = false;
   try { visto = localStorage.getItem('eduai-acerca-visto') === '1'; } catch (e) {}
-  if (visto || location.hash) return;
+  if (visto) return;
   acerca(true, true);
   try { localStorage.setItem('eduai-acerca-visto', '1'); } catch (e) {}
 })();
