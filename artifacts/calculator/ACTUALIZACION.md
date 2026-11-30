@@ -32,7 +32,7 @@ Para cada ensayo de nivel 1 que falte en `data/estudiosElementos.json`:
 ## 3. Actualizar conteos y fechas
 
 - `data/fuentes.json`: estado, cobertura y `fechaConsulta` de cada fuente revisada.
-- Conteo de ensayos del explorador en `index.html` (hoy "99 ensayos" y "100 registros", en es, en y pt, y en el texto de "Acerca de"). Cambiar todos los idiomas a la vez.
+- Conteo exacto de ensayos y registros en el encabezado del explorador por dimensión en `index.html` (es, en y pt). Cambiar todos los idiomas a la vez. Los textos de "Acerca de", la franja "Antes de implementar", los videos y los resúmenes ejecutivos dicen "más de 100" a propósito: no tocarlos mientras el total no baje de 101.
 - La línea de fuentes bajo el título del sitio ("copia del …").
 - Los videos de "Acerca de" (español e inglés) dicen "más de 100 ensayos". Solo hay que avisar en el informe si el número de ensayos del explorador baja de 101.
 - Si una lección o un resumen ejecutivo citan cifras que cambiaron, no reescribirlos: anotarlo en el informe para revisión humana.
